@@ -1,3 +1,7 @@
-<base-input type="file" [control]="file" />
-<base-button label="import" (onClick)="downloadRoutes()" />
-<base-button label="export" (onClick)="downloadRoutes()" />
+<section class="flex flex-col justify-center items-center gap-y-5">
+  <base-input type="file" [control]="file" />
+  <section class="flex gap-x-5">
+    <base-button label="Cargar rutas" (onClick)="uploadRoutes()" />
+    <base-button label="Descargar rutas" (onClick)="downloadRoutes()" />
+  </section>
+</section>

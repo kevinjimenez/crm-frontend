@@ -7,6 +7,7 @@ import { Component, input, output } from '@angular/core';
 })
 export class BaseButton {
   public label = input.required<string>();
+  public disabled = input<boolean>(false);
 
   public onClick = output();
 }

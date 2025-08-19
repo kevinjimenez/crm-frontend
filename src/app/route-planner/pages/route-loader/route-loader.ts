@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { BaseInput } from '../../../shared/components/base-input/base-input';
+import { FormControl } from '@angular/forms';
 import { BaseButton } from '../../../shared/components/base-button/base-button';
-import { FormControl, Validators } from '@angular/forms';
+import { BaseInput } from '../../../shared/components/base-input/base-input';
 
 @Component({
   selector: 'app-route-loader',
@@ -9,7 +9,11 @@ import { FormControl, Validators } from '@angular/forms';
   templateUrl: './route-loader.html',
 })
 export class RouteLoader {
-  public file = new FormControl(null, [Validators.required]);
+  public file = new FormControl(null);
+
+  public uploadRoutes(): void {
+    console.log(this.file.value);
+  }
 
   public downloadRoutes(): void {
     console.log(this.file.value);
