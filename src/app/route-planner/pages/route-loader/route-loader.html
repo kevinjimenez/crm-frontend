@@ -1,1 +1,3 @@
-<base-input type="file" />
+<base-input type="file" [control]="file" />
+<base-button label="import" (onClick)="downloadRoutes()" />
+<base-button label="export" (onClick)="downloadRoutes()" />

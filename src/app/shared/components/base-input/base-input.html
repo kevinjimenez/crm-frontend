@@ -1,3 +1,10 @@
 @switch (type()) { @case ('text') {
 <input [type]="type()" />
-} @case ('file') { <file-input /> } @default { <input [type]="type()" /> } }
+} @case ('file') {
+<file-input
+  [containerClass]="containerClass()"
+  [label]="label()"
+  [required]="required()"
+  [control]="control()"
+/>
+} @default { <input [type]="type()" /> } }
