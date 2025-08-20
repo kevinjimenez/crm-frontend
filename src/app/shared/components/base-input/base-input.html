@@ -1,5 +1,12 @@
 @switch (type()) { @case ('text') {
-<input [type]="type()" />
+<text-input
+  [containerClass]="containerClass()"
+  [label]="label()"
+  [required]="required()"
+  [control]="control()"
+  [helpText]="helpText()"
+  [placeholder]="placeholder()"
+/>
 } @case ('file') {
 <file-input
   [containerClass]="containerClass()"
@@ -7,4 +14,13 @@
   [required]="required()"
   [control]="control()"
 />
-} @default { <input [type]="type()" /> } }
+} @case ('select') {
+<select-input
+  [containerClass]="containerClass()"
+  [label]="label()"
+  [required]="required()"
+  [control]="control()"
+  [helpText]="helpText()"
+  [placeholder]="placeholder()"
+/>
+} }

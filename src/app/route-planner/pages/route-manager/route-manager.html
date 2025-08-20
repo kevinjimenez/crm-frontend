@@ -1,4 +1,27 @@
 <section class="px-5 py-2">
+  <form class="flex flex-row gap-x-2" [formGroup]="filterForm">
+    <base-input
+      label="Codigo ruta"
+      placeholder="Ej: 1234"
+      helpText="Buscar por codigo de ruta."
+      [control]="filterForm.controls.code"
+    />
+    <base-input
+      label="Nombre ruta"
+      placeholder="Seleccione una ruta"
+      helpText="Buscar por nombre de ruta."
+      type="select"
+      [control]="filterForm.controls.name"
+    />
+    <base-input
+      label="Numero entidad"
+      placeholder="Seleccione una entidad"
+      helpText="Buscar por numero de entidad."
+      type="select"
+      [control]="filterForm.controls.numberEntity"
+    />
+  </form>
+
   <div class="overflow-x-auto">
     <table class="table table-zebra">
       <!-- head -->

@@ -1,0 +1,16 @@
+<section [class]="containerClass()">
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">{{ label() }} {{ required() ? '*' : '' }}</legend>
+    <select class="select" [required]="required()" [formControl]="control()">
+      <option selected>{{ placeholder() }}</option>
+      <option>Chrome</option>
+      <option>FireFox</option>
+      <option>Safari</option>
+    </select>
+    @if(helpText()) {
+    <p class="label">
+      {{ helpText() }}
+    </p>
+    }
+  </fieldset>
+</section>
