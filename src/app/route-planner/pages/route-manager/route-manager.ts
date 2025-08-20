@@ -1,13 +1,22 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { BaseInput } from '../../../shared/components/base-input/base-input';
+import { EditIcon } from '../../../shared/icons/edit-icon';
+import { EyeIcon } from '../../../shared/icons/eye-icon';
+import { CopyIcon } from '../../../shared/icons/copy-icon';
+import { TrashIcon } from '../../../shared/icons/trash-icon';
+interface FilterForm {
+  code: string | null;
+  name: string | null;
+  numberEntity: string | null;
+}
 
 @Component({
   selector: 'app-route-manager',
-  imports: [ReactiveFormsModule, BaseInput],
+  imports: [ReactiveFormsModule, BaseInput, EditIcon, EyeIcon, CopyIcon, TrashIcon],
   templateUrl: './route-manager.html',
 })
 export class RouteManager implements OnInit, OnDestroy {
@@ -32,9 +41,9 @@ export class RouteManager implements OnInit, OnDestroy {
 
   private readonly destroy$ = new Subject<void>();
   public filterForm = this.formBuilder.group({
-    code: [''],
-    name: [''],
-    numberEntity: [''],
+    code: '',
+    name: '',
+    numberEntity: '',
   });
 
   ngOnInit(): void {
@@ -48,9 +57,7 @@ export class RouteManager implements OnInit, OnDestroy {
   }
 
   private initializeQueryParamSync(): void {
-    console.log('initializeQueryParamSync');
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe((params) => {
-      console.log('initializeQueryParamSync x2');
       const formValue = {
         code: params['code'] || '',
         name: params['name'] || '',
@@ -69,13 +76,11 @@ export class RouteManager implements OnInit, OnDestroy {
       });
   }
 
-  private buildQueryParams(values: any): Record<string, string> {
+  private buildQueryParams(values: Partial<FilterForm>): Record<string, string> {
     const queryParams: Record<string, string> = {};
 
     Object.entries(values).forEach(([key, value]) => {
-      console.log('antes:', { key, value });
       if (value && String(value).trim()) {
-        console.log('despues:', { key, value });
         queryParams[key] = String(value);
       }
     });

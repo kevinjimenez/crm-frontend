@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { FileInput } from './file-input/file-input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { TextInput } from './text-input/text-input';
+import { FileInput } from './file-input/file-input';
 import { SelectInput, SelectOption } from './select-input/select-input';
+import { TextInput } from './text-input/text-input';
 export type InputType = 'text' | 'file' | 'select';
 
 @Component({
