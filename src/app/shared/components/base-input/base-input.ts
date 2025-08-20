@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { FileInput } from './file-input/file-input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TextInput } from './text-input/text-input';
-import { SelectInput } from './select-input/select-input';
+import { SelectInput, SelectOption } from './select-input/select-input';
 export type InputType = 'text' | 'file' | 'select';
 
 @Component({
@@ -18,4 +18,5 @@ export class BaseInput {
   public control = input<FormControl>(new FormControl());
   public helpText = input<string>();
   public placeholder = input<string>('');
+  public options = input<SelectOption[]>([]);
 }

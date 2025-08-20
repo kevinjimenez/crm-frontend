@@ -15,6 +15,21 @@ export class RouteManager implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
+  mockSelectOptions = [
+    {
+      key: 'Uno',
+      value: 1,
+    },
+    {
+      key: 'dos',
+      value: 2,
+    },
+    {
+      key: 'tres',
+      value: 3,
+    },
+  ];
+
   private readonly destroy$ = new Subject<void>();
   public filterForm = this.formBuilder.group({
     code: [''],
@@ -33,7 +48,9 @@ export class RouteManager implements OnInit, OnDestroy {
   }
 
   private initializeQueryParamSync(): void {
+    console.log('initializeQueryParamSync');
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe((params) => {
+      console.log('initializeQueryParamSync x2');
       const formValue = {
         code: params['code'] || '',
         name: params['name'] || '',
@@ -45,7 +62,7 @@ export class RouteManager implements OnInit, OnDestroy {
 
   private initializeFormToQueryParamSync(): void {
     this.filterForm.valueChanges
-      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
+      .pipe(debounceTime(250), distinctUntilChanged(), takeUntil(this.destroy$))
       .subscribe((values) => {
         const queryParams = this.buildQueryParams(values);
         this.updateQueryParams(queryParams);
@@ -56,7 +73,9 @@ export class RouteManager implements OnInit, OnDestroy {
     const queryParams: Record<string, string> = {};
 
     Object.entries(values).forEach(([key, value]) => {
+      console.log('antes:', { key, value });
       if (value && String(value).trim()) {
+        console.log('despues:', { key, value });
         queryParams[key] = String(value);
       }
     });
@@ -65,10 +84,10 @@ export class RouteManager implements OnInit, OnDestroy {
   }
 
   private updateQueryParams(queryParams: Record<string, string>): void {
+    console.log({ queryParams });
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams,
-      queryParamsHandling: 'merge',
+      queryParams: { ...queryParams },
       replaceUrl: true,
     });
   }

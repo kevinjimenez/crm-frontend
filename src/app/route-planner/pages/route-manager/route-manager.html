@@ -12,6 +12,7 @@
       helpText="Buscar por nombre de ruta."
       type="select"
       [control]="filterForm.controls.name"
+      [options]="mockSelectOptions"
     />
     <base-input
       label="Numero entidad"
@@ -19,6 +20,7 @@
       helpText="Buscar por numero de entidad."
       type="select"
       [control]="filterForm.controls.numberEntity"
+      [options]="mockSelectOptions"
     />
   </form>
 

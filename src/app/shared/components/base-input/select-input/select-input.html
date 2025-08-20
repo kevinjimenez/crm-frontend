@@ -2,10 +2,10 @@
   <fieldset class="fieldset">
     <legend class="fieldset-legend">{{ label() }} {{ required() ? '*' : '' }}</legend>
     <select class="select" [required]="required()" [formControl]="control()">
-      <option selected>{{ placeholder() }}</option>
-      <option>Chrome</option>
-      <option>FireFox</option>
-      <option>Safari</option>
+      <option value="" selected>{{ placeholder() }}</option>
+      @for (option of options(); track option.value) {
+      <option [value]="option.value">{{ option.key }}</option>
+      }
     </select>
     @if(helpText()) {
     <p class="label">
