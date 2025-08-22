@@ -1,12 +1,14 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
+import { BaseButtonIcon } from '../../../shared/components/base-button-icon/base-button-icon';
+import { BaseButton } from '../../../shared/components/base-button/base-button';
 import { BaseInput } from '../../../shared/components/base-input/base-input';
+import { CopyIcon } from '../../../shared/icons/copy-icon';
 import { EditIcon } from '../../../shared/icons/edit-icon';
 import { EyeIcon } from '../../../shared/icons/eye-icon';
-import { CopyIcon } from '../../../shared/icons/copy-icon';
 import { TrashIcon } from '../../../shared/icons/trash-icon';
 interface FilterForm {
   code: string | null;
@@ -16,7 +18,16 @@ interface FilterForm {
 
 @Component({
   selector: 'app-route-manager',
-  imports: [ReactiveFormsModule, BaseInput, EditIcon, EyeIcon, CopyIcon, TrashIcon],
+  imports: [
+    ReactiveFormsModule,
+    BaseInput,
+    EditIcon,
+    EyeIcon,
+    CopyIcon,
+    TrashIcon,
+    BaseButtonIcon,
+    BaseButton,
+  ],
   templateUrl: './route-manager.html',
 })
 export class RouteManager implements OnInit, OnDestroy {
@@ -96,4 +107,16 @@ export class RouteManager implements OnInit, OnDestroy {
       replaceUrl: true,
     });
   }
+
+  public viewSubRoutes() {
+    console.log('viewSubRoutes');
+  }
+
+  public editRoute() {
+    console.log('viewSubRoutes');
+  }
+
+  public removeRoute() {}
+
+  public copyRoute() {}
 }

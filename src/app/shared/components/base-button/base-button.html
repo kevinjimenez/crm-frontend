@@ -1,3 +1,9 @@
 <button class="btn btn-primary" [disabled]="disabled()" (click)="onClick.emit()">
+  @if(prefixIcon()) {
+  <ng-content />
+  }
   {{ label() }}
+  @if(suffixIcon()) {
+  <ng-content />
+  }
 </button>

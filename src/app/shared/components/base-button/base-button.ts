@@ -6,8 +6,10 @@ import { Component, input, output } from '@angular/core';
   templateUrl: './base-button.html',
 })
 export class BaseButton {
-  public label = input.required<string>();
+  public label = input<string>('');
   public disabled = input<boolean>(false);
+  public prefixIcon = input<boolean>(false);
+  public suffixIcon = input<boolean>(false);
 
   public onClick = output();
 }
